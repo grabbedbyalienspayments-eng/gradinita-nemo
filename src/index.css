@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #FFF8F0;
+  color: #3D3030;
+}
+
+/* ─── Floating bubbles ─────────────────────────────── */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes float-delay {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-11px) rotate(2deg); }
+}
+
+/* ─── Bubble rise (hero depth field) ──────────────── */
+@keyframes bubble-rise {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.8; }
+  50%  { transform: translateY(-50vh) translateX(6px) scale(1.1); opacity: 0.4; }
+  100% { transform: translateY(-100vh) translateX(-4px) scale(0.7); opacity: 0; }
+}
+@keyframes bubble-rise-b {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  60%  { transform: translateY(-60vh) translateX(-8px) scale(1.05); opacity: 0.25; }
+  100% { transform: translateY(-110vh) translateX(5px) scale(0.6); opacity: 0; }
+}
+
+/* ─── Underwater light rays ────────────────────────── */
+@keyframes ray-drift {
+  0%   { opacity: 0.12; transform: skewX(12deg) translateX(-12px) scaleY(1); }
+  50%  { opacity: 0.32; transform: skewX(12deg) translateX(12px) scaleY(1.04); }
+  100% { opacity: 0.12; transform: skewX(12deg) translateX(-12px) scaleY(1); }
+}
+@keyframes ray-drift-b {
+  0%   { opacity: 0.08; transform: skewX(-10deg) translateX(8px) scaleY(1); }
+  50%  { opacity: 0.22; transform: skewX(-10deg) translateX(-8px) scaleY(1.03); }
+  100% { opacity: 0.08; transform: skewX(-10deg) translateX(8px) scaleY(1); }
+}
+
+/* ─── Depth glow / breathe ──────────────────────────── */
+@keyframes depth-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50%       { opacity: 0.85; transform: scale(1.08); }
+}
+
+/* ─── Gentle sway ─────────────────────────────────── */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+  50%       { transform: rotate(2.5deg) translateY(-6px); }
+}
+
+/* ─── Step slide transitions ─────────────────────── */
+@keyframes step-enter {
+  0%   { opacity: 0; transform: translateX(40px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes step-number-in {
+  0%   { opacity: 0; transform: scale(0.7); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ─── Shimmer ─────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ─── Pulse ring ──────────────────────────────────── */
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ─── Utility animation classes ───────────────────── */
+.animate-float        { animation: float-gentle 4s ease-in-out infinite; }
+.animate-float-slow   { animation: float-slow 6s ease-in-out infinite; }
+.animate-float-delay  { animation: float-delay 5s ease-in-out 1.5s infinite; }
+.animate-float-slow-2 { animation: float-slow 7s ease-in-out 0.8s infinite; }
+.animate-float-delay-2{ animation: float-gentle 5.5s ease-in-out 2s infinite; }
+
+.animate-bubble-rise    { animation: bubble-rise 9s ease-in infinite; }
+.animate-bubble-rise-b  { animation: bubble-rise-b 12s ease-in 3s infinite; }
+.animate-bubble-rise-c  { animation: bubble-rise 11s ease-in 6s infinite; }
+
+.animate-ray            { animation: ray-drift 6s ease-in-out infinite; }
+.animate-ray-b          { animation: ray-drift-b 8s ease-in-out 1.5s infinite; }
+.animate-ray-c          { animation: ray-drift 7s ease-in-out 3s infinite; }
+.animate-ray-d          { animation: ray-drift-b 9s ease-in-out 4.5s infinite; }
+
+.animate-depth-glow     { animation: depth-glow 4s ease-in-out infinite; }
+.animate-sway           { animation: sway 3.5s ease-in-out infinite; }
+.animate-pulse-ring     { animation: pulse-ring 2s ease-out infinite; }
+
+.animate-step-enter     { animation: step-enter 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+.animate-step-number    { animation: step-number-in 0.4s ease-out both; }
+
+/* ─── Depth shadow system ─────────────────────────── */
+.shadow-depth-sm  { box-shadow: 0 4px 20px rgba(45,36,36,0.08), 0 1px 4px rgba(45,36,36,0.04); }
+.shadow-depth-md  { box-shadow: 0 8px 40px rgba(45,36,36,0.12), 0 2px 8px rgba(45,36,36,0.06); }
+.shadow-depth-lg  { box-shadow: 0 16px 60px rgba(45,36,36,0.16), 0 4px 16px rgba(45,36,36,0.08); }
+.shadow-depth-xl  { box-shadow: 0 24px 80px rgba(45,36,36,0.22), 0 6px 24px rgba(45,36,36,0.10); }
+
+/* ─── Wave clip shapes ────────────────────────────── */
+.clip-wave-down {
+  clip-path: ellipse(56% 100% at 50% 0%);
+}
+.clip-wave-up {
+  clip-path: ellipse(56% 100% at 50% 100%);
+}
+
+/* ─── Shimmer animation class ─────────────────────── */
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ─── Duration utility (for Tailwind JIT compat) ─── */
+.duration-600 { transition-duration: 600ms; }
+.duration-800 { transition-duration: 800ms; }
+
+/* ─── Editorial image masking ────────────────────── */
+.clip-chamfer {
+  clip-path: polygon(8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%, 0 8%);
+}
+.clip-slash-right {
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+.clip-slash-left {
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+.clip-angle-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+.clip-angled-section {
+  clip-path: polygon(0 0, 100% 4%, 100% 100%, 0 96%);
+}
+
+/* ─── Scroll-depth parallax utility ──────────────── */
+.will-parallax {
+  will-change: transform;
+  transition: none;
+}
+
+/* ─── Hover lift system ───────────────────────────── */
+.hover-lift {
+  transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.30s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 50px rgba(45,36,36,0.14), 0 4px 12px rgba(45,36,36,0.07);
+}
+.hover-lift-sm {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+.hover-lift-sm:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(45,36,36,0.12), 0 2px 8px rgba(45,36,36,0.06);
+}
+
+/* ─── Slow image zoom ─────────────────────────────── */
+.img-zoom {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.img-zoom:hover {
+  transform: scale(1.06);
+}
+/* Applied to container, affects child img */
+.group-zoom:hover img {
+  transform: scale(1.06);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Particle float variants ─────────────────────── */
+@keyframes particle-drift {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.7; }
+  33%  { transform: translateY(-18px) translateX(8px) rotate(60deg); opacity: 0.5; }
+  66%  { transform: translateY(-10px) translateX(-6px) rotate(120deg); opacity: 0.8; }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.7; }
+}
+@keyframes particle-drift-b {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+  50%  { transform: translateY(-22px) translateX(-10px) rotate(90deg); opacity: 0.8; }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+}
+
+.animate-particle   { animation: particle-drift   6s ease-in-out infinite; }
+.animate-particle-b { animation: particle-drift-b 8s ease-in-out 2s infinite; }
+.animate-particle-c { animation: particle-drift   5s ease-in-out 4s infinite; }
+.animate-particle-d { animation: particle-drift-b 7s ease-in-out 1s infinite; }
+
+/* ─── Activity energy bar ─────────────────────────── */
+.energy-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .energy-bar {
+  transform: scaleX(1);
+}
+
+/* ─── Fade-in reveal ──────────────────────────────── */
+@keyframes fade-up {
+  0%   { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fade-up 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ─── Scroll dot animation (hero) ────────────────── */
+@keyframes scroll-dot {
+  0%   { opacity: 1; transform: translateY(0); }
+  80%  { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+.animate-scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
